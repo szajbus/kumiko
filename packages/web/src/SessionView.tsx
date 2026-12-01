@@ -32,6 +32,7 @@ import { WakeBanner, type WakeContext } from "./WakeBanner";
 import { toolLine, toolName } from "./toolNames";
 import { widgetLine } from "./widgets";
 import { WindowContext } from "./windowContext";
+import { aliasOf, MODELS } from "./models";
 import { focusThread } from "./review";
 import { MonitorEvents, MonitorLine, MoveToBackground, onReveal, PlainLine, TaskEndLine, TasksButton, TaskToolMeta } from "./TasksPane";
 import { emptyTasks, foldMonitorTurns, type TasksState } from "./tasks";
@@ -41,7 +42,6 @@ const RESTARTED_MS = 4000;
 /** How long it takes to fade away; as `.banner-success.is-fading` does. */
 const FADE_MS = 650;
 
-const MODELS = ["default", "opus", "sonnet", "haiku"];
 /** Commands Kumiko handles itself, since Claude can't run them headless; offered alongside Claude's own. */
 const OWN_COMMANDS = ["fork", "rewind"];
 
@@ -145,9 +145,9 @@ export function SessionView({ session, stream, onForked, composerRef, active = t
   const idle = session.status === "idle";
   // Claude reports a full model id; the dropdown lists aliases, so show the alias it belongs to.
   const reported = session.model ?? "";
-  const alias = MODELS.find((m) => m !== "default" && reported.toLowerCase().includes(m));
+  const alias = aliasOf(reported);
   const currentModel = alias ?? reported;
-  const defaultAlias = MODELS.find((m) => m !== "default" && session.defaultModel?.toLowerCase().includes(m));
+  const defaultAlias = aliasOf(session.defaultModel);
   const modelOptions = currentModel && !MODELS.includes(currentModel) ? [...MODELS, currentModel] : MODELS;
   // Once Claude reports the model in use, that replaces what was picked.
   // A pick Claude didn't accept is dropped when the turn ends.
