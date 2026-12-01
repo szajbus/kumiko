@@ -4,6 +4,7 @@ import { api, errorMessage, RequestError, type LiveState } from "./api";
 import { toInput, type ComposerFile } from "./attachments";
 import { Composer } from "./Composer";
 import { ago, repoLabels } from "./format";
+import { MODELS } from "./models";
 import { Resume, Trash } from "./icons";
 import { resumableKey } from "./resumable";
 import { Select } from "./Select";
@@ -224,5 +225,4 @@ function SandboxPick({ p, group, picked, disabled, onPick }: PickProps) {
   );
 }
 
-const MODELS = ["default", "opus", "sonnet", "haiku"];
 const RESUME_LIMIT = 20;

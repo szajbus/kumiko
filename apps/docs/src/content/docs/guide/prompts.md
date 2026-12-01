@@ -76,8 +76,8 @@ Kumiko handles some commands itself:
 
 ## Change the model or mode
 
-The footer below the box has the model the session runs on: `default`, `opus`, `sonnet` or `haiku`. It also has the
-mode: **Bypass permissions**, or **Plan first** to have the agent [plan before it changes
+The footer below the box has the model the session runs on: `default`, `fable`, `opus`, `sonnet` or `haiku`. It also
+has the mode: **Bypass permissions**, or **Plan first** to have the agent [plan before it changes
 anything](/guide/sessions/#answer-the-agents-questions).
 
 ## Run a shell command

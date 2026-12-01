@@ -14,7 +14,7 @@ above its repos. It keeps running between your messages until you close the tab,
 
 1. Press <kbd>Cmd</kbd>+<kbd>T</kbd>, or choose **New session** on a sandbox's page or beside the tabs.
 2. Pick the sandbox. Kumiko starts a stopped sandbox first.
-3. Pick a model, or leave it on `default`. The other choices are `opus`, `sonnet` and `haiku`.
+3. Pick a model, or leave it on `default`. The other choices are `fable`, `opus`, `sonnet` and `haiku`.
 4. Write what the agent should work on, and press <kbd>Enter</kbd>.
 
 The agent always runs with permissions bypassed: it runs tools without asking. The sandbox is the boundary. When a
