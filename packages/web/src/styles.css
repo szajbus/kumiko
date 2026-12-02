@@ -867,7 +867,13 @@ textarea.chat-proposal-prompt { field-sizing: content; min-height: 3lh; border: 
 .quote-btn svg { color: var(--text-2); }
 .md blockquote { padding-left: 12px; border-left: 3px solid var(--border-strong); color: var(--text-2); }
 .md table { border-collapse: collapse; display: block; overflow-x: auto; }
-.md th, .md td { padding: 5px 10px; border: 1px solid var(--border); text-align: left; }
+.md th, .md td { padding: 5px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+/* Words in a cell stay whole: `anywhere`, inherited from .md, lets the table layout count every word as breakable
+   and squeeze a column of short words until they break mid-word. Code (paths, identifiers) may still break
+   anywhere, so a long one doesn't widen its column past the pane, but its column keeps a usable width. */
+.md th, .md td { overflow-wrap: break-word; }
+.md td code, .md th code { overflow-wrap: anywhere; }
+.md td:has(code), .md th:has(code) { min-width: 10ch; }
 .md hr { border: 0; border-top: 1px solid var(--border); }
 
 /* Thinking and tool calls: one quiet line each, expanding to the detail */
