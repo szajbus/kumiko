@@ -10,6 +10,11 @@ describe("HTML artifacts' policy", () => {
     assert.equal(withPolicy("<p>no doctype</p>"), `${meta}<p>no doctype</p>`);
   });
 
+  it("puts the app's own markup right after it, under it", () => {
+    const meta = `<meta http-equiv="Content-Security-Policy" content="${HTML_POLICY}">`;
+    assert.equal(withPolicy("<!doctype html><p>x", "<script>1</script>"), `<!doctype html>${meta}<script>1</script><p>x`);
+  });
+
   it("lets a page load over https, and nothing over plain http", () => {
     assert.match(HTML_POLICY, /default-src https: data: blob:/);
     assert.match(HTML_POLICY, /connect-src https:/);

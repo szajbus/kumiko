@@ -50,6 +50,8 @@ declare global {
       platform: string;
       getZoomFactor(): number;
       onCloseTab(cb: (deleteToo: boolean) => void): () => void;
+      /** Calls back when Cmd+F is pressed in a <webview>, by its web contents' id; absent in builds from before it. */
+      onFind?(cb: (webContentsId: number) => void): () => void;
       /** A PNG, in base64, of part of the window, in page coordinates. */
       capture(rect: { x: number; y: number; width: number; height: number }): Promise<string>;
       /** A PNG, in base64, of what a <webview> in the window shows, by its web contents' id. */

@@ -104,6 +104,10 @@ Pages run code from the sandbox on your Mac, so each kind is contained:
 - **HTML artifacts** render in a sandboxed frame with an origin of its own, so they can't reach the app, its storage
   or the server. A content security policy lets them load and fetch over HTTPS only. Plain HTTP is blocked, because
   that is how they would reach your Mac and your network. Form submissions and base URLs are blocked too.
+  Kumiko adds a script of its own to the page, for finding text in it. The app sends the script the text to find.
+  The script answers with the number of matches and which one is current, or says that you pressed
+  <kbd>Cmd</kbd>+<kbd>F</kbd> in the page. The app reads nothing else from the frame. A page that sends these messages
+  itself can only change the count the bar shows, or open the bar.
 - **Previews** show only pages on `localhost`, `127.0.0.1` or `[::1]`. In the app they run in a sandboxed `<webview>`
   with a process and storage of their own, and no preload or Node. Links and new windows to this machine's pages open
   in the pane. Anything else is stopped, and the pane offers to open it in your browser. Previews load from this

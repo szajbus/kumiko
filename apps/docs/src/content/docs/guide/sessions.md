@@ -107,6 +107,16 @@ A compaction shows in the chat as a line with the tokens before and after, and h
 what the agent kept. Everything before the last compaction stays in the chat, dimmed, because the agent no longer has
 it.
 
+## Find text
+
+Press <kbd>Cmd</kbd>+<kbd>F</kbd> to find text in the pane you're in. The pane you're in is the one with the focus,
+or the one you last clicked. Kumiko finds as you type and counts the matches. <kbd>Enter</kbd> goes to the next match
+and <kbd>Shift</kbd>+<kbd>Enter</kbd> to the previous one. <kbd>Esc</kbd> closes the bar.
+
+The bar works in the chat and in every pane that shows text: artifacts, pages, the review pane and the Tasks pane. It
+finds only text you can see, so tool calls folded into a turn's summary line are left out. Open the line to search
+them. The bar opens with the last text you searched for, in any pane.
+
 ## Answer the agent's questions
 
 The agent can stop in the middle of a turn to ask you something. It waits as long as it takes, even while Kumiko

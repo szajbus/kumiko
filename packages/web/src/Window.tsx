@@ -3,6 +3,9 @@ import { CHAT, chatWindow, artifactsOf, edgeShare, WINDOW, LIVE_SESSION_STATUSES
 import { api, onPaneRequest, useSessionEvents, type PaneRequest } from "./api";
 import type { ComposerHandle } from "./Composer";
 import { ArtifactView } from "./ArtifactView";
+import { FindBar } from "./FindBar";
+import { isFindKey } from "./find";
+import type { FrameFindReply } from "./findDom";
 import { PaneGrip } from "./PaneGrip";
 import { revealablePath } from "./reveal";
 import { SessionView } from "./SessionView";
@@ -53,6 +56,7 @@ export function Window({ session, onForked, active = true, sessionNames = NO_NAM
   const arrange = live && !stack && Object.keys(win.panes).length > 1;
   const { drag, startDrag, sizing, startResize } = useArrange(session.id, box, win, arrange);
   usePaneRequests(session.id, box, active);
+  const [find, setFind] = useFind(box, active, win);
   // While a divider is dragged, the layout follows it here, and the server hears of it once it is let go.
   const layout = sizing ? resizedLayout(win, sizing.path, sizing.ratio) : win.layout;
   const rects = paneRects(layout, stack);
@@ -119,6 +123,7 @@ export function Window({ session, onForked, active = true, sessionNames = NO_NAM
           <div key={pane} data-pane={pane} className={`window-pane${drag?.pane === pane && drag.moved ? " is-dragged" : ""}`} style={place(rect)}>
             {widget(pane)}
             {pane === CHAT && <PaneGrip pane={pane} floating />}
+            {find?.pane === pane && find.el && <FindBar pane={find.el} focus={find.n} onClose={() => setFind(undefined)} />}
           </div>
         ))}
         {arrange &&
@@ -143,6 +148,77 @@ export function Window({ session, onForked, active = true, sessionNames = NO_NAM
       </div>
     </WindowContext.Provider>
   );
+}
+
+interface Find {
+  pane: PaneId;
+  /** The pane's element. */
+  el: HTMLElement | null;
+  /** Counts the times Cmd+F was pressed for the pane, for the bar to take the focus each time. */
+  n: number;
+}
+
+/**
+ * Cmd+F opens the find bar of the pane the user is in: the one with the focus, else the last one clicked, else the
+ * chat. A page in a pane has the focus to itself, so it says when Cmd+F is pressed in it: a <webview> through the
+ * app's shell, an HTML artifact's frame by a message. One bar at a time; a tab kept in the background has none.
+ */
+function useFind(box: RefObject<HTMLElement | null>, active: boolean, win: WindowState) {
+  const [find, setFind] = useState<Find>();
+  const last = useRef<PaneId>(undefined);
+  useEffect(() => {
+    if (!active) return setFind(undefined);
+    const el = box.current;
+    if (!el) return;
+    const paneEl = (pane: PaneId) => el.querySelector<HTMLElement>(`[data-pane="${CSS.escape(pane)}"]`);
+    const paneOfEl = (node: Element | null) => (node?.closest("[data-pane]") as HTMLElement | null)?.dataset.pane;
+    const open = (pane: PaneId | undefined) => {
+      const target = pane && paneEl(pane) ? pane : CHAT;
+      last.current = target;
+      setFind((f) => ({ pane: target, el: paneEl(target), n: (f?.n ?? 0) + 1 }));
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (!isFindKey(e)) return;
+      e.preventDefault();
+      const focused = document.activeElement && el.contains(document.activeElement) ? paneOfEl(document.activeElement) : undefined;
+      open(focused ?? last.current);
+    };
+    const onPointer = (e: PointerEvent) => {
+      const pane = paneOfEl(e.target as Element);
+      if (pane) last.current = pane;
+    };
+    const onMessage = (e: MessageEvent) => {
+      const reply = (e.data as { kumikoFind?: FrameFindReply } | null)?.kumikoFind;
+      if (!reply || !("open" in reply)) return;
+      const frame = [...el.querySelectorAll("iframe")].find((f) => f.contentWindow === e.source);
+      if (frame) open(paneOfEl(frame));
+    };
+    const offFind = window.kumiko?.onFind?.((id) => {
+      const webview = [...el.querySelectorAll("webview")].find((w) => {
+        try {
+          return (w as HTMLElement & { getWebContentsId(): number }).getWebContentsId() === id;
+        } catch {
+          return false;
+        }
+      });
+      if (webview) open(paneOfEl(webview));
+    });
+    addEventListener("keydown", onKey);
+    el.addEventListener("pointerdown", onPointer, true);
+    addEventListener("message", onMessage);
+    return () => {
+      removeEventListener("keydown", onKey);
+      el.removeEventListener("pointerdown", onPointer, true);
+      removeEventListener("message", onMessage);
+      offFind?.();
+    };
+  }, [box, active]);
+  // A pane closed with its bar open takes the bar with it, and one opened later in its place has none.
+  const gone = find !== undefined && win.panes[find.pane] === undefined;
+  useEffect(() => {
+    if (gone) setFind(undefined);
+  }, [gone]);
+  return [gone ? undefined : find, setFind] as const;
 }
 
 /** How long a reloaded page has to load before the window gives up waiting and answers anyway. */

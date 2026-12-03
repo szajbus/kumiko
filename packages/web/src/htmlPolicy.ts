@@ -6,9 +6,12 @@
 export const HTML_POLICY =
   "default-src https: data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src https:; img-src https: data: blob:; frame-src https:; form-action 'none'; base-uri 'none'";
 
-/** `html` with the policy as its first element: after a doctype, which has to come first or the page renders in quirks mode. */
-export function withPolicy(html: string): string {
-  const meta = `<meta http-equiv="Content-Security-Policy" content="${HTML_POLICY}">`;
+/**
+ * `html` with the policy as its first element: after a doctype, which has to come first or the page renders in quirks
+ * mode. `extra`, markup of the app's own (a script), goes right after the policy, under it.
+ */
+export function withPolicy(html: string, extra = ""): string {
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${HTML_POLICY}">${extra}`;
   const doctype = /^\s*<!doctype[^>]*>/i.exec(html);
   return doctype ? doctype[0] + meta + html.slice(doctype[0].length) : meta + html;
 }
