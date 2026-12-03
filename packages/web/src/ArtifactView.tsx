@@ -10,6 +10,7 @@ import { RevealButton } from "./RevealButton";
 import { quoteFrom } from "./quote";
 import { COLORS } from "./status";
 import { withPolicy } from "./htmlPolicy";
+import { FRAME_FIND } from "./findDom";
 import { api } from "./api";
 import { markdownFull, sourceWrap } from "./codeWrap";
 import { shownSource, SOURCE_LANG } from "./artifactSource";
@@ -168,6 +169,7 @@ export function ArtifactView({ widget, pane, doc, writing }: Props) {
       {doc.missing && <div className="banner banner-warn artifact-banner">The file isn't there any more. This is how it was when last read.</div>}
       <div
         ref={body}
+        data-find-root=""
         className={`artifact-body${page && writing === undefined ? " is-page" : ""}${doc.type === "markdown" && full ? " is-full" : ""}`}
         onScroll={(e) => {
           const el = e.currentTarget;
@@ -447,10 +449,11 @@ function Rendered({ doc, text, writing, source, wrapped, loading }: { doc: Artif
 
 /**
  * An HTML artifact, in a sandboxed frame: scripts run, but with an origin of their own (no allow-same-origin), so the
- * page can't reach the app, its storage or the server, which refuses its requests; and under HTML_POLICY.
+ * page can't reach the app, its storage or the server, which refuses its requests; and under HTML_POLICY. The app finds
+ * text in it (Cmd+F) through a script of its own put in with the policy, as it can't reach into the page.
  */
 function HtmlFrame({ html, title }: { html: string; title: string }) {
-  return <iframe className="artifact-frame" title={title} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" srcDoc={withPolicy(html)} />;
+  return <iframe className="artifact-frame" title={title} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" srcDoc={withPolicy(html, FRAME_FIND)} />;
 }
 
 /**

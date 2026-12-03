@@ -641,6 +641,7 @@ function Chat({ session, chat, workdir, running, live, active, onRewind, onFork,
     <div
       ref={box}
       className="chat"
+      data-find-root=""
       role="log"
       aria-live="polite"
       onScroll={(e) => {

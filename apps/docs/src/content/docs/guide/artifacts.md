@@ -58,9 +58,10 @@ screen in the Kumiko app.
 
 A dot on a pane's title marks an artifact that changed since you looked.
 
-## Quote and reveal
+## Quote, find and reveal
 
 - Select text in an artifact and press <kbd>Q</kbd> to quote it in your message, with a line naming the artifact.
+- Press <kbd>Cmd</kbd>+<kbd>F</kbd> in a pane to [find text](/guide/sessions/#find-text) in it, a page included.
 - **Reveal in Finder** shows the artifact's file on your Mac. The same button appears beside a path in the chat, when
   the path is in a folder your Mac shares with the sandbox: the Kumiko folder or an extra mount.
 

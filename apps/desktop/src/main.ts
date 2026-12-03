@@ -209,6 +209,13 @@ if (!app.requestSingleInstanceLock()) {
       else ask(target);
       return { action: "deny" };
     });
+    // Cmd/Ctrl+F in the page opens the app's find bar for its pane, which the app's page wouldn't hear of otherwise.
+    contents.on("before-input-event", (e, input) => {
+      if (input.type === "keyDown" && (input.meta || input.control) && !input.alt && !input.shift && input.code === "KeyF") {
+        e.preventDefault();
+        contents.hostWebContents?.send("kumiko:find", contents.id);
+      }
+    });
     contents.on("will-navigate", (e, target) => {
       if (paneNavigation(pane, target) === "stay") return;
       e.preventDefault();

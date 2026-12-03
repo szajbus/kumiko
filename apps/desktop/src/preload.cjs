@@ -24,6 +24,12 @@ contextBridge.exposeInMainWorld("kumiko", {
     ipcRenderer.on("kumiko:page-wants", handler);
     return () => ipcRenderer.removeListener("kumiko:page-wants", handler);
   },
+  // Cmd/Ctrl+F pressed in a page in a pane, which keeps its keys to itself: the <webview>'s web contents id.
+  onFind: (cb) => {
+    const handler = (_event, id) => cb(id);
+    ipcRenderer.on("kumiko:find", handler);
+    return () => ipcRenderer.removeListener("kumiko:find", handler);
+  },
   // Cmd/Ctrl+W, and with Shift to delete the session too; intercepted in the main process before the menu can close the window.
   onCloseTab: (cb) => {
     const handler = (_event, deleteToo) => cb(Boolean(deleteToo));

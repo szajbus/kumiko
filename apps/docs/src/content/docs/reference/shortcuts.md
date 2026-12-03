@@ -46,6 +46,15 @@ The next and previous tab skip the tabs of sandboxes whose tabs you hid.
 | <kbd>Ctrl</kbd>+<kbd>B</kbd> | Move the commands the agent is waiting on to the background |
 | <kbd>Cmd</kbd>+<kbd>Enter</kbd> | Send what you wrote when declining a card |
 
+## Find
+
+| Keys | Does |
+| --- | --- |
+| <kbd>Cmd</kbd>+<kbd>F</kbd> | Find text in the pane you're in |
+| <kbd>Enter</kbd> or <kbd>Cmd</kbd>+<kbd>G</kbd> | Go to the next match |
+| <kbd>Shift</kbd>+<kbd>Enter</kbd> or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> | Go to the previous match |
+| <kbd>Esc</kbd> in the find box | Close the find bar |
+
 ## Artifacts
 
 | Keys | Does |

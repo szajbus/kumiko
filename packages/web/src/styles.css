@@ -1545,3 +1545,23 @@ textarea.chat-proposal-prompt { field-sizing: content; min-height: 3lh; border: 
 .md-path:hover .md-path-btn, .md-path-btn:focus-visible, .md-path-btn.is-failed { opacity: 1; }
 .md-path-btn:hover { background: var(--surface-2); color: var(--text); }
 .md-path-btn.is-failed, .artifact-copy.is-failed { color: var(--danger); }
+
+/* Find in a pane (Cmd+F): the bar at the pane's top right, below its header, and the matches it marks (FIND_STYLE in
+   find.ts marks them in HTML artifacts' frames the same way). */
+.find-bar {
+  position: absolute; right: 16px; z-index: 6; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 8px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.find-input { width: 180px; padding: 3px 4px; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; outline: none; }
+.find-count { min-width: 64px; font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.find-count.is-none { color: var(--danger); }
+.find-btn {
+  display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0;
+  border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer;
+}
+.find-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.find-btn:disabled { opacity: 0.4; cursor: default; }
+.find-bar:focus-within { border-color: var(--border-strong); }
+.find-input:focus-visible { outline: none; }
+::highlight(kumiko-find) { background-color: rgba(240, 200, 80, 0.35); color: inherit; }
+::highlight(kumiko-find-current) { background-color: #f0a030; color: #111; }
